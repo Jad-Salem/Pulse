@@ -9,7 +9,7 @@ RUN --mount=type=cache,target=/root/.m2 \
     mvn -B -ntp -f processing/stream-processor/pom.xml package -DskipTests
 
 # Application mode: the job jar is baked into the image, and the JobManager runs exactly this job.
-FROM flink:2.2.1-java17
+FROM flink:2.2.2-java17
 RUN mkdir -p /opt/flink/usrlib /opt/flink/data/checkpoints /opt/flink/data/savepoints \
     && chown -R flink:flink /opt/flink/usrlib /opt/flink/data
 COPY --from=build --chown=flink:flink /build/processing/stream-processor/target/stream-processor.jar /opt/flink/usrlib/stream-processor.jar
